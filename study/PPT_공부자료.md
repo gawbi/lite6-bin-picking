@@ -26,12 +26,12 @@
 
 | 주 (2026) | 할 일 | 그때까지 필요한 부분 |
 |---|---|---|
-| 11/09 (지난주) | Isaac Sim 셋업 (로봇, 제품, 현장 대략 배치, 그리퍼, 카메라), 공장 방문 | 3장 전체 (설치, Lite6 URDF→USD, add_gripper), 2장 2.5~2.9 (제품 STL→USD) |
-| 11/16 (이번 주) | **AI_vision_proj_v4 공부하고 모르는 것 질문 (멘토님 지시)**. Isaac Sim 셋업 마무리. 비전 담당은 모델 선정, 학습 루프 | **4장 전체와 4.17 질문 후보**. 셋업 마무리용: 2장 전체 (collider, mass, 저장), 3.15 (Fix Base, self-collision), 1.1~1.11. 그리퍼는 3.13과 1.12. 카메라 설정 절차는 어느 덱에도 없다 (확인 필요) |
+| 11/09 (지난주) | Isaac Sim 셋업 (로봇, 제품, 현장 대략 배치, 그리퍼, 카메라), 공장 방문 | 3장 전체 (설치, Lite6 URDF→USD, add_gripper), 2장 2.5\~2.9 (제품 STL→USD) |
+| 11/16 (이번 주) | **AI_vision_proj_v4 공부하고 모르는 것 질문 (멘토님 지시)**. Isaac Sim 셋업 마무리. 비전 담당은 모델 선정, 학습 루프 | **4장 전체와 4.17 질문 후보**. 셋업 마무리용: 2장 전체 (collider, mass, 저장), 3.15 (Fix Base, self-collision), 1.1\~1.11. 그리퍼는 3.13과 1.12. 카메라 설정 절차는 어느 덱에도 없다 (확인 필요) |
 | 11/23 | **다음 주 과제 (멘토님)**: 3D 카메라와 point cloud로 bin picking 물체를 인식하고 6D pose를 추정하는 알고리즘 조사, 가능하면 GitHub 예제 실행. 일정표: Isaac Sim에서 비전 데이터 추출 → 학습 → sim 검증, grasp 각도 결정 | 4.11 끝의 "다음 주 과제와 연결", 4.2, 4.5, 4.9, 4.12, 4.15 (대칭 각도 정리), 1.7 (각도 표현), 1.10 (TCP) |
-| 11/30 | sim에서 picking, 실제 영상으로 비전 검증 (sim-to-real), 약 50장으로 finetuning | 1.12, 1.13 (pick 시퀀스, 도착 판단), 4.6~4.8 (센서와 반사 문제), 4.12 (finetuning) |
-| 12/07 | 실제 비전 결과로 연구실 로봇 이동 (합격: 끝단이 목표 제품에 도달), 공장 로봇 sim 준비 (로봇 교체, 전체 실행, 충돌/로직 점검) | 1.15 (좌표 변환 합성), 4.3 (hand-eye calibration), 1.9 (Lite6 외 기종은 별도 검증), 3.11~3.15 (새 로봇 URDF→USD 반복), 마무리 질문 7, 8 |
-| 12/14~ | 공장에서 sim 결과 확인 | 4.16 (tact time), 4.7, 4.8 (현장 조명과 반사) |
+| 11/30 | sim에서 picking, 실제 영상으로 비전 검증 (sim-to-real), 약 50장으로 finetuning | 1.12, 1.13 (pick 시퀀스, 도착 판단), 4.6\~4.8 (센서와 반사 문제), 4.12 (finetuning) |
+| 12/07 | 실제 비전 결과로 연구실 로봇 이동 (합격: 끝단이 목표 제품에 도달), 공장 로봇 sim 준비 (로봇 교체, 전체 실행, 충돌/로직 점검) | 1.15 (좌표 변환 합성), 4.3 (hand-eye calibration), 1.9 (Lite6 외 기종은 별도 검증), 3.11\~3.15 (새 로봇 URDF→USD 반복), 마무리 질문 7, 8 |
+| 12/14\~ | 공장에서 sim 결과 확인 | 4.16 (tact time), 4.7, 4.8 (현장 조명과 반사) |
 
 ---
 
@@ -78,7 +78,7 @@ ee_6d.py는 `/target_pose`에 메시지를 발행할 뿐이다. 그 메시지를
 ## 1.2 모든 터미널 공통 설정: source, ROS_DOMAIN_ID, LOCALHOST (슬라이드 3)
 
 **핵심 개념**
-- 터미널 하나는 독립된 셸 프로세스다. 한 터미널에서 설정한 환경변수는 다른 터미널로 넘어가지 않는다. 그래서 T1~T4 모두 같은 다섯 줄을 매번 다시 입력한다.
+- 터미널 하나는 독립된 셸 프로세스다. 한 터미널에서 설정한 환경변수는 다른 터미널로 넘어가지 않는다. 그래서 T1\~T4 모두 같은 다섯 줄을 매번 다시 입력한다.
 - `source .../setup.bash`는 그 워크스페이스의 패키지를 이 터미널에서 찾을 수 있게 경로를 등록한다. 순서가 있다. `/opt/ros/jazzy`(ROS 본체, 바닥) → `~/xarm_ros2`(MoveIt 런치 설정) → `~/lite6_ws`(우리 제어 패키지, 맨 위). 나중에 source한 쪽이 위에 겹쳐지고(overlay) 우선순위가 높다.
 - **ROS_DOMAIN_ID** 는 ROS 2 노드들이 서로를 찾는 "방 번호"다. 번호가 같은 노드끼리만 보인다. 기본값은 0이다. 교육 환경은 87, 기존 사용자 영역은 23이다.
 - **ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST** 는 같은 컴퓨터 안의 노드만 찾으라는 뜻이다. 같은 네트워크의 다른 PC와 섞이지 않는다.
@@ -560,7 +560,7 @@ local offset 0.04는 **물체 좌표계** 의 z 방향이다. 물체가 180도 �
 
 # 2장. IsaacSim_setting_guide (슬라이드 17장)
 
-덱의 내용: Isaac Sim 6.0.0 + Isaac Lab 3.0.0-beta2 기준의 예전 환경 설명(슬라이드 1~5)과, STL 파일을 물리 속성이 있는 USD 물체로 만드는 GUI 절차(슬라이드 6~17). 영어 덱이고 aarch64 경로를 쓴다.
+덱의 내용: Isaac Sim 6.0.0 + Isaac Lab 3.0.0-beta2 기준의 예전 환경 설명(슬라이드 1\~5)과, STL 파일을 물리 속성이 있는 USD 물체로 만드는 GUI 절차(슬라이드 6\~17). 영어 덱이고 aarch64 경로를 쓴다.
 
 ## 2.1 왜 시뮬레이션이고, 각 구성 요소는 무엇을 하나 (슬라이드 1)
 
@@ -666,7 +666,7 @@ Isaac Lab이 6.0 Isaac Sim으로 실행된다. 버전 짝이 안 맞아 오류�
 
 </details>
 
-## 2.5 STL 가져오기와 맨 위 Xform (슬라이드 6~8)
+## 2.5 STL 가져오기와 맨 위 Xform (슬라이드 6\~8)
 
 **핵심 개념**
 - **STL** 은 삼각형 면들의 좌표만 담은 3D 형상 파일이다. 색, 질량, **단위** 정보가 없다.
@@ -777,7 +777,7 @@ crate에 질량을 넣었다.
 
 </details>
 
-## 2.9 USD 저장과 Flatten (슬라이드 14~17)
+## 2.9 USD 저장과 Flatten (슬라이드 14\~17)
 
 **핵심 개념**
 - File → Save As로 `.usd` 저장. 덱은 Isaac Sim 6.0.0에 저장 문제가 있을 수 있어 스크립트 저장을 권한다.
@@ -1246,9 +1246,9 @@ Lite6 URDF → USD 변환을 했고, 그 USD로 ROS 2 관절 제어(별도 단�
 | 목차 | 내용 | 슬라이드 | 이 장의 절 |
 |---|---|---|---|
 | 01 | 전용 git 저장소 만들기 | 3 | 4.1 |
-| 02 | Vision 기초 개념: 용어, 이미징 센서와 문제점, Segmentation | 4~10 | 4.2~4.9 |
-| 03 | Heuristics 기반 검출 (Side plate 문양 각도, Pump cover 구분 과제) | 11~14 | 4.10 |
-| 04 | Bin picking: 대상물, 인식 방법, 개발 절차, 동작 로직, 예시, 후처리, Tact time, Sim/Real | 15~25 | 4.11~4.16 |
+| 02 | Vision 기초 개념: 용어, 이미징 센서와 문제점, Segmentation | 4\~10 | 4.2\~4.9 |
+| 03 | Heuristics 기반 검출 (Side plate 문양 각도, Pump cover 구분 과제) | 11\~14 | 4.10 |
+| 04 | Bin picking: 대상물, 인식 방법, 개발 절차, 동작 로직, 예시, 후처리, Tact time, Sim/Real | 15\~25 | 4.11\~4.16 |
 
 ## 4.0 먼저 전체 그림 (슬라이드 10, 17, 19, 21을 이어 붙인 것)
 
@@ -1572,7 +1572,7 @@ pose 추정, ICP 정합, bin 바닥 제거, 충돌 검사가 모두 point cloud 
 - 덱 핵심 문장: RGB와 Depth는 약점이 다르다. RGB는 "어디에"(segmentation), Depth는 "어떻게 놓였나"(pose)에 쓰고 서로 보완한다.
 
 **왜 필요한가**
-공장에서 sim 결과를 확인할 때(12/14~) 바로 부딪힐 문제들이다. 표의 "해결 방향" 다수가 후처리(4.15)와 데이터 전략(4.12)으로 이어진다.
+공장에서 sim 결과를 확인할 때(12/14\~) 바로 부딪힐 문제들이다. 표의 "해결 방향" 다수가 후처리(4.15)와 데이터 전략(4.12)으로 이어진다.
 
 **우리 작업에서**
 아직 안 해 봄.
@@ -1632,7 +1632,7 @@ pose 추정, ICP 정합, bin 바닥 제거, 충돌 검사가 모두 point cloud 
 
 </details>
 
-## 4.10 Heuristics 기반 검출 (슬라이드 11~14)
+## 4.10 Heuristics 기반 검출 (슬라이드 11\~14)
 
 **핵심 개념**
 - **Heuristic(휴리스틱)** 은 학습된 AI 대신 사람이 정한 규칙(밝기 임계값, 모양, 크기 비교, 대칭성 등)으로 판단하는 방법이다. 덱 표현: "AI 없이 규칙 기반 영상처리만으로 검출".
@@ -1675,7 +1675,7 @@ depth를 쓰는 쪽이다. 돌기는 "높이 차이"라서 depth에 모양으로
 
 </details>
 
-## 4.11 Bin picking 인식의 두 방식: CAD 사용과 미사용 (슬라이드 15~17)
+## 4.11 Bin picking 인식의 두 방식: CAD 사용과 미사용 (슬라이드 15\~17)
 
 **핵심 개념**
 - 대상 부품은 5종이다 (슬라이드 16, 사진만 있음).
@@ -1847,7 +1847,7 @@ AI 출력만으로는 로봇에 바로 넘길 수 없다. 중복, 노이즈, 불
 
 <details><summary>답 보기</summary>
 
-360 ÷ 6 = 60도마다 같다. pose 추정이 10도, 70도, 130도 중 무엇을 내도 모두 "정답"이라 매번 다른 값이 나올 수 있고, 그대로 쓰면 grasp 방향이 흔들린다. 그래서 한 범위(예: 0~60도)로 정리한다.
+360 ÷ 6 = 60도마다 같다. pose 추정이 10도, 70도, 130도 중 무엇을 내도 모두 "정답"이라 매번 다른 값이 나올 수 있고, 그대로 쓰면 grasp 방향이 흔들린다. 그래서 한 범위(예: 0\~60도)로 정리한다.
 
 </details>
 
@@ -2032,15 +2032,15 @@ AI_vision_proj_v4 관련은 4.17 질문 후보에도 들어 있다.
 
 - [object-pose](https://gawbi.github.io/robotics-roadmap/#/p/object-pose): 6D pose 추정, ICP, ADD (4.2, 4.11, 4.12, 4.15)
 - [object-detection](https://gawbi.github.io/robotics-roadmap/#/p/object-detection): detection, segmentation, IoU, NMS (4.9, 4.15)
-- [camera-geometry](https://gawbi.github.io/robotics-roadmap/#/p/camera-geometry): RGBD, depth → point cloud, 센서 원리 (4.4~4.6)
+- [camera-geometry](https://gawbi.github.io/robotics-roadmap/#/p/camera-geometry): RGBD, depth → point cloud, 센서 원리 (4.4\~4.6)
 - [hand-eye-calibration](https://gawbi.github.io/robotics-roadmap/#/p/hand-eye-calibration): 카메라와 로봇 좌표 연결 (4.3)
 - [grasping](https://gawbi.github.io/robotics-roadmap/#/p/grasping): grasp 생성과 선택 (4.11, 4.13)
 - [classical-pick](https://gawbi.github.io/robotics-roadmap/#/p/classical-pick): pick 시퀀스 (1.12, 4.13)
 - [transforms](https://gawbi.github.io/robotics-roadmap/#/p/transforms): 4×4 변환 합성, TCP 보정 (1.15, 4.2, 4.3)
 - [euler-conventions](https://gawbi.github.io/robotics-roadmap/#/p/euler-conventions): intrinsic과 extrinsic (1.7)
-- [ros2-basics](https://gawbi.github.io/robotics-roadmap/#/p/ros2-basics): topic, service, action, source, domain (1.2~1.8, 3.10)
+- [ros2-basics](https://gawbi.github.io/robotics-roadmap/#/p/ros2-basics): topic, service, action, source, domain (1.2\~1.8, 3.10)
 - [ros2-control](https://gawbi.github.io/robotics-roadmap/#/p/ros2-control): fake controller, FollowJointTrajectory (1.3, 1.11)
 - [motion-planning](https://gawbi.github.io/robotics-roadmap/#/p/motion-planning): MoveGroup 계획 (1.11)
 - [inverse-kinematics](https://gawbi.github.io/robotics-roadmap/#/p/inverse-kinematics): IK, seed, custom IK (1.10, 1.14)
 - [forward-kinematics](https://gawbi.github.io/robotics-roadmap/#/p/forward-kinematics): FK, 손목 카메라 위치 계산 (1.10, 4.3)
-- [mujoco-sim](https://gawbi.github.io/robotics-roadmap/#/p/mujoco-sim): 다른 시뮬레이터로 rigid body, collider, mass 개념 비교 (2.6~2.8)
+- [mujoco-sim](https://gawbi.github.io/robotics-roadmap/#/p/mujoco-sim): 다른 시뮬레이터로 rigid body, collider, mass 개념 비교 (2.6\~2.8)

@@ -8,13 +8,13 @@
 | Objective | 1) Slack으로 받은 `lite6_project`(Isaac Sim 6.0.0 + Isaac Lab 3.0.0-beta 기준)를 Isaac Sim 6.2.0 + Isaac Lab 3.0.0으로 이식<br>2) URDF·STL 에셋을 USD로 변환하고 물리 속성 부여<br>3) Isaac Sim → MoveIt → 제어 노드 → EE Pose 명령까지 전체 실행 확인 |
 | Prepared by | 김광빈 |
 | Date | 2026-11-16 |
-| Result | **Successful.** 4단계 실행 순서가 모두 동작하고, 목표 자세 2개에서 TCP 오차 0.4~0.6mm, Isaac Sim 로봇과 MoveIt의 끝단 차이 1.7~2.1mm |
+| Result | **Successful.** 4단계 실행 순서가 모두 동작하고, 목표 자세 2개에서 TCP 오차 0.4\~0.6mm, Isaac Sim 로봇과 MoveIt의 끝단 차이 1.7\~2.1mm |
 
 ## 1. 결과 요약
 
 - **이식:** 6.2.0 / Lab 3.0.0에서 바뀐 API 3가지와 이 PC에 맞지 않던 경로, 종료 오류를 고쳤습니다. 수정한 파일은 6개입니다.
 - **에셋:** 그리퍼 URDF와 크레이트 STL을 USD로 변환했고, 물리 검증 7개 항목이 모두 통과했습니다.
-- **실행:** Slack의 실행 순서 1~4가 모두 동작합니다. `run_all.sh` 한 번으로 4개 탭을 띄웁니다.
+- **실행:** Slack의 실행 순서 1\~4가 모두 동작합니다. `run_all.sh` 한 번으로 4개 탭을 띄웁니다.
 
 | 목표 (x y z roll pitch yaw) | MoveIt 실행 결과 TCP 오차 | Isaac 로봇 끝단 vs MoveIt |
 |---|---|---|
@@ -107,10 +107,10 @@
 ### lite6_gripper.urdf → lite6_gripper.usd
 - **방법:** Isaac Lab `convert_urdf.py`. GUI의 `File > Import`와 같은 URDF importer API이고, `--fix_base`를 적용했습니다. `package://xarm_description`은 `xarm_ros2/xarm_description`으로 연결했습니다.
 - **저장:** 시연 영상처럼 `stage.Flatten().Export()`로 한 파일에 저장했습니다(`assets/lite6_gripper.usd`, 1.44MB, 받은 `lite6.usd`와 비슷한 크기). 변환 원본은 `assets/lite6_gripper_usd/`에 있습니다.
-- **결과:** 관절은 회전 6개(joint1~6)와 직선 2개(finger_joint1~2)입니다.
+- **결과:** 관절은 회전 6개(joint1\~6)와 직선 2개(finger_joint1\~2)입니다.
 
 ### yellow_crate.stl → yellow_crate.usd
-`assets/tools/make_crate_usd.py`가 `IsaacSim_setting_guide.pptx` 6~17장을 스크립트로 재현합니다.
+`assets/tools/make_crate_usd.py`가 `IsaacSim_setting_guide.pptx` 6\~17장을 스크립트로 재현합니다.
 
 | 가이드 단계 | 적용 |
 |---|---|
